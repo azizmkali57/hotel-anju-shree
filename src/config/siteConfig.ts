@@ -19,14 +19,15 @@ export const SITE_CONFIG = {
    * than fabricating instant confirmations.
    */
   contact: {
-    addressLine1: 'Hotel Anju Shree',
-    addressLine2: 'Main Hospitality Avenue, India',
-    phoneDisplay: 'Front Desk & Reservations',
-    phoneHref: null as string | null,
-    whatsappNumber: null as string | null, // e.g. '9198XXXXXXXX'
-    emailDisplay: 'reservations@hotelanjushree.com',
-    emailConfigured: false,
-    googleMapsQueryUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Anju+Shree',
+    addressLine1: 'B-1, Indore Road, Goyal Nagar',
+    addressLine2: 'Ujjain, Madhya Pradesh 456010',
+    phoneDisplay: '+91-9129501311',
+    phoneHref: 'tel:+919129501311' as string | null,
+    whatsappNumber: '919129501311' as string | null,
+    emailDisplay: 'book@anjuushreehotel.com',
+    emailConfigured: true,
+    googleMapsQueryUrl:
+      'https://www.google.com/maps/search/?api=1&query=B-1+Indore+Road+Goyal+Nagar+Ujjain+Madhya+Pradesh+456010',
     googleMapsEmbedUrl: null as string | null,
     bookingEngineUrl: null as string | null,
   },
@@ -40,15 +41,18 @@ export const SITE_CONFIG = {
     { label: 'Contact', href: '#location' },
   ] satisfies NavLinkItem[],
 
-  footerNavigation: [
+  footerHotelLinks: [
     { label: 'Home', href: '#home' },
     { label: 'About Us', href: '#about' },
     { label: 'Rooms & Suites', href: '#rooms' },
+    { label: 'Contact', href: '#location' },
+  ] satisfies NavLinkItem[],
+
+  footerExperienceLinks: [
     { label: 'Dining', href: '#dining' },
     { label: 'Banquets', href: '#banquets' },
     { label: 'Spa & Wellness', href: '#spa-wellness' },
     { label: 'Travel Guide', href: '#travel-guide' },
-    { label: 'Contact', href: '#location' },
   ] satisfies NavLinkItem[],
 
   social: [

@@ -47,6 +47,25 @@ export function ContactPage({ onBackHome }: ContactPageProps) {
       return;
     }
     setError(null);
+    if (SITE_CONFIG.contact.whatsappNumber) {
+      const summary = [
+        'Hotel Anju Shree — Contact Enquiry',
+        `Name: ${name}`,
+        `Phone: ${phone || 'Not provided'}`,
+        email ? `Email: ${email}` : null,
+        `Topic: ${topic}`,
+        `Message: ${message}`,
+      ]
+        .filter(Boolean)
+        .join('\n');
+      window.open(
+        `https://wa.me/${SITE_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(
+          summary
+        )}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    }
     setSubmitted(true);
   };
 

@@ -87,6 +87,13 @@ export function BookingModal({
       return;
     }
 
+    if (SITE_CONFIG.contact.whatsappNumber) {
+      const waUrl = `https://wa.me/${SITE_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(
+        buildSummaryText()
+      )}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
     setSubmitted(true);
   };
 

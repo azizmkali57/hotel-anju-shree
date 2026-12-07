@@ -131,6 +131,15 @@ export function SpaWellnessPage() {
       return;
     }
     setFormError(null);
+    if (SITE_CONFIG.contact.whatsappNumber) {
+      window.open(
+        `https://wa.me/${SITE_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(
+          summaryText
+        )}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    }
     setSubmitted(true);
   };
 
