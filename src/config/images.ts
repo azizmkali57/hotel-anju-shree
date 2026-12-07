@@ -181,4 +181,36 @@ export const HOTEL_IMAGES = {
       aspectHint: 'landscape',
     },
   },
+  ujjain: {
+    mahakaleshwar: {
+      id: 'ujjain-mahakaleshwar',
+      src: '/images/ujjain/mahakaleshwar-temple.webp',
+      alt: 'Shri Mahakaleshwar Jyotirlinga Temple architecture in Ujjain, Madhya Pradesh',
+      aspectHint: 'landscape',
+    },
+    ramGhat: {
+      id: 'ujjain-ram-ghat',
+      src: '/images/ujjain/ram-ghat-shipra.webp',
+      alt: 'Shri Ram Ghat along the sacred Shipra River in Ujjain',
+      aspectHint: 'landscape',
+    },
+    vedhShala: {
+      id: 'ujjain-vedh-shala',
+      src: '/images/ujjain/vedh-shala-ujjain.webp',
+      alt: 'Jantar Mantar (Vedh Shala) astronomical observatory in Ujjain',
+      aspectHint: 'landscape',
+    },
+    harsiddhi: {
+      id: 'ujjain-harsiddhi',
+      src: '/images/ujjain/harsiddhi-temple-deepstambh.webp',
+      alt: 'Shree Harsiddhi Mata Temple and Deepstambha lamp pillars in Ujjain',
+      aspectHint: 'landscape',
+    },
+    kalBhairav: {
+      id: 'ujjain-kal-bhairav',
+      src: '/images/ujjain/kal-bhairav-ujjain.webp',
+      alt: 'Shri Kaal Bhairav Mandir in Ujjain, Madhya Pradesh',
+      aspectHint: 'landscape',
+    },
+  },
 } as const;

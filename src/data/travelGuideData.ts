@@ -45,7 +45,7 @@ export const TRAVEL_HERO = {
     'Discover the spiritual heritage, timeless architecture and unforgettable experiences of Ujjain, with Hotel Anju Shree as your place to return to.',
   primaryCta: 'Explore Ujjain',
   secondaryCta: 'Plan Your Journey',
-  image: HOTEL_IMAGES.gallery.heritage,
+  image: HOTEL_IMAGES.ujjain.ramGhat,
 } as const;
 
 export const CITY_INTRO = {
@@ -53,7 +53,7 @@ export const CITY_INTRO = {
   headingLine1: 'Welcome to the',
   headingLine2: 'City of Mahakal',
   body: 'Set along the sacred Shipra River, Ujjain is a city shaped by centuries of spiritual tradition, historic landmarks and cultural heritage. From revered temples to beautiful riverfront experiences, every corner offers another story to discover.',
-  primaryImage: HOTEL_IMAGES.gallery.exterior,
+  primaryImage: HOTEL_IMAGES.ujjain.mahakaleshwar,
   secondaryImage: HOTEL_IMAGES.intro,
 } as const;
 
@@ -107,7 +107,7 @@ export const SPIRITUAL_DESTINATIONS: TravelDestination[] = [
     mapsQuery: 'Shri Mahakaleshwar Jyotirlinga Temple Ujjain',
     lat: 23.1828,
     lng: 75.7682,
-    image: HOTEL_IMAGES.gallery.heritage,
+    image: HOTEL_IMAGES.ujjain.mahakaleshwar,
   },
   {
     id: 'mahakal-mahalok',
@@ -133,7 +133,7 @@ export const SPIRITUAL_DESTINATIONS: TravelDestination[] = [
     mapsQuery: 'Harsiddhi Mata Temple Ujjain',
     lat: 23.1846,
     lng: 75.7646,
-    image: HOTEL_IMAGES.gallery.exterior,
+    image: HOTEL_IMAGES.ujjain.harsiddhi,
   },
   {
     id: 'kaal-bhairav',
@@ -146,7 +146,7 @@ export const SPIRITUAL_DESTINATIONS: TravelDestination[] = [
     mapsQuery: 'Kal Bhairav Temple Ujjain',
     lat: 23.2128,
     lng: 75.7885,
-    image: HOTEL_IMAGES.ctaStay,
+    image: HOTEL_IMAGES.ujjain.kalBhairav,
   },
   {
     id: 'ram-ghat',
@@ -159,7 +159,7 @@ export const SPIRITUAL_DESTINATIONS: TravelDestination[] = [
     mapsQuery: 'Ram Ghat Ujjain',
     lat: 23.1862,
     lng: 75.7629,
-    image: HOTEL_IMAGES.gallery.lounge,
+    image: HOTEL_IMAGES.ujjain.ramGhat,
   },
   {
     id: 'chintaman-ganesh',
@@ -227,7 +227,7 @@ export const HERITAGE_DESTINATIONS: TravelDestination[] = [
     mapsQuery: 'Jantar Mantar Vedh Shala Ujjain',
     lat: 23.1715,
     lng: 75.7669,
-    image: HOTEL_IMAGES.facilities.conference,
+    image: HOTEL_IMAGES.ujjain.vedhShala,
   },
   {
     id: 'kaliyadeh-palace',
@@ -312,7 +312,7 @@ export const DAY_STAGES: DayStage[] = [
     description:
       'Begin early around the sacred precincts of Mahakaleshwar and Mahakal Mahalok as the city awakens.',
     destinations: ['Shri Mahakaleshwar Jyotirlinga Temple', 'Shri Mahakal Mahalok'],
-    image: HOTEL_IMAGES.gallery.heritage,
+    image: HOTEL_IMAGES.ujjain.mahakaleshwar,
   },
   {
     id: 'morning',
@@ -321,7 +321,7 @@ export const DAY_STAGES: DayStage[] = [
     description:
       'Explore Ujjain’s astronomical legacy at Vedh Shala and the serene grounds of Sandipani Ashram.',
     destinations: ['Jantar Mantar (Vedh Shala)', 'Maharishi Sandipani Ashram'],
-    image: HOTEL_IMAGES.facilities.conference,
+    image: HOTEL_IMAGES.ujjain.vedhShala,
   },
   {
     id: 'afternoon',
@@ -339,7 +339,7 @@ export const DAY_STAGES: DayStage[] = [
     description:
       'Experience the gentle evening lamps along Ram Ghat and Shree Harsiddhi Mata Temple.',
     destinations: ['Ram Ghat & Shipra River', 'Shree Harsiddhi Mata Temple'],
-    image: HOTEL_IMAGES.signature,
+    image: HOTEL_IMAGES.ujjain.ramGhat,
   },
 ];
 
