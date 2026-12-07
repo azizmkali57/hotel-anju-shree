@@ -41,6 +41,25 @@ export const HERO_VIDEOS: VideoAsset[] = [
   },
 ];
 
+export const HERO_MOBILE_VIDEOS: VideoAsset[] = [
+  {
+    id: 'mobile-arrival',
+    label: '01',
+    caption: 'Grand Arrival',
+    src: '/videos/hero-mobile-1.mp4',
+    mimeType: 'video/mp4',
+    poster: '/images/hero-mobile-poster-1.webp',
+  },
+  {
+    id: 'mobile-hospitality',
+    label: '02',
+    caption: 'Signature Hospitality',
+    src: '/videos/hero-mobile-2.mp4',
+    mimeType: 'video/mp4',
+    poster: '/images/hero-mobile-poster-2.webp',
+  },
+];
+
 export const HOTEL_IMAGES = {
   hero: {
     id: 'hero-lobby',

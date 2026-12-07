@@ -1,8 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { HERO_VIDEOS } from '../config/images';
+import { HERO_MOBILE_VIDEOS, HERO_VIDEOS } from '../config/images';
 import { gsap, MOTION_EASE, MOTION_MEDIA } from '../motion/gsapSetup';
 
 export function HeroSection() {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(min-width: 1024px)').matches
+      : true
+  );
+  const activeVideos = isDesktop ? HERO_VIDEOS : HERO_MOBILE_VIDEOS;
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused] = useState(() =>
     typeof window !== 'undefined'
@@ -18,6 +25,13 @@ export function HeroSection() {
 
   const sectionRef = useRef<HTMLElement>(null);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   // Choreographed Opening Hero Timeline (~2.2s cinematic editorial sequence)
   useEffect(() => {
@@ -156,7 +170,7 @@ export function HeroSection() {
 
   const handleVideoEnded = (idx: number) => {
     if (idx !== activeIndex || isPaused) return;
-    const nextIdx = (activeIndex + 1) % HERO_VIDEOS.length;
+    const nextIdx = (activeIndex + 1) % activeVideos.length;
     setUnlockedClips((prev) => ({ ...prev, [nextIdx]: true }));
     const nextVideo = videoRefs.current[nextIdx];
     if (nextVideo) {
@@ -165,7 +179,7 @@ export function HeroSection() {
     setActiveIndex(nextIdx);
   };
 
-  const currentPoster = HERO_VIDEOS[activeIndex]?.poster ?? HERO_VIDEOS[0].poster;
+  const currentPoster = activeVideos[activeIndex]?.poster ?? activeVideos[0].poster;
 
   return (
     <section
@@ -182,9 +196,9 @@ export function HeroSection() {
         className="hero-visual-scale absolute inset-0 h-full w-full object-cover object-center"
       />
 
-      {/* Deferred Lazy-Loaded Dual WebM Video Sequence */}
+      {/* Deferred Lazy-Loaded Dual Video Sequence (Desktop WebM / Mobile & Tablet MP4) */}
       <div className="hero-visual-scale absolute inset-0">
-        {HERO_VIDEOS.map((video, idx) => {
+        {activeVideos.map((video, idx) => {
           const isUnlocked = pageReadyForVideo && Boolean(unlockedClips[idx]);
           const isVisible = idx === activeIndex && Boolean(readyClips[idx]);
           return (
