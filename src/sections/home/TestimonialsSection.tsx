@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
-import { TESTIMONIAL_SLOTS } from '../data/hotelData';
-import { gsap, MOTION_EASE, MOTION_MEDIA } from '../motion/gsapSetup';
+import { TESTIMONIAL_SLOTS } from '../../data/hotelData';
+import { gsap, MOTION_EASE, MOTION_MEDIA } from '../../motion/gsapSetup';
 
 export function TestimonialsSection() {
   const [index, setIndex] = useState(0);

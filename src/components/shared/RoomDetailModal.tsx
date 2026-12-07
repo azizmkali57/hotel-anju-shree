@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { X, Check, CalendarCheck } from 'lucide-react';
-import type { RoomCategory } from '../data/hotelData';
+import type { RoomCategory } from '../../data/hotelData';
 
 interface RoomDetailModalProps {
   room: RoomCategory | null;

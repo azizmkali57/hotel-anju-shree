@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { SITE_CONFIG } from '../config/siteConfig';
-import { gsap, MOTION_EASE } from '../motion/gsapSetup';
+import { SITE_CONFIG } from '../../config/siteConfig';
+import { gsap, MOTION_EASE } from '../../motion/gsapSetup';
 
 export function IntroCurtain() {
   const [done, setDone] = useState(() =>

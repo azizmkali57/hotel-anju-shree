@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
-import { GALLERY_ITEMS, type GalleryItem } from '../data/hotelData';
-import { gsap, MOTION_EASE, MOTION_MEDIA } from '../motion/gsapSetup';
+import { GALLERY_ITEMS, type GalleryItem } from '../../data/hotelData';
+import { gsap, MOTION_EASE, MOTION_MEDIA } from '../../motion/gsapSetup';
 
 const CATEGORIES = ['All', 'Hotel', 'Rooms', 'Dining', 'Facilities', 'Events'] as const;
 type CategoryFilter = (typeof CATEGORIES)[number];

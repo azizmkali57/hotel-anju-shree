@@ -1,37 +1,62 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 
-import { Navbar } from './components/Navbar';
-import { IntroCurtain } from './components/IntroCurtain';
-import { HeroSection } from './components/HeroSection';
-import { BookingBar, type BookingQuery } from './components/BookingBar';
-import { IntroSection } from './components/IntroSection';
-import { RoomsSection } from './components/RoomsSection';
-import { FacilitiesSection } from './components/FacilitiesSection';
-import { SignatureExperienceSection } from './components/SignatureExperienceSection';
-import { GallerySection } from './components/GallerySection';
-import { TestimonialsSection } from './components/TestimonialsSection';
-import { LocationSection } from './components/LocationSection';
-import { FinalCtaSection } from './components/FinalCtaSection';
-import { Footer } from './components/Footer';
+import { Navbar } from './components/layout/Navbar';
+import { IntroCurtain } from './components/layout/IntroCurtain';
+import { Footer } from './components/layout/Footer';
+import { BookingBar, type BookingQuery } from './components/shared/BookingBar';
+
+import { HeroSection } from './sections/home/HeroSection';
+import { IntroSection } from './sections/home/IntroSection';
+import { RoomsSection } from './sections/home/RoomsSection';
+import { FacilitiesSection } from './sections/home/FacilitiesSection';
+import { SignatureExperienceSection } from './sections/home/SignatureExperienceSection';
+import { GallerySection } from './sections/home/GallerySection';
+import { TestimonialsSection } from './sections/home/TestimonialsSection';
+import { LocationSection } from './sections/home/LocationSection';
+import { FinalCtaSection } from './sections/home/FinalCtaSection';
+
 import type { RoomCategory } from './data/hotelData';
 import { ScrollTrigger } from './motion/gsapSetup';
 
-// Lazy-load on-demand dialogs so initial page load stays lean
+// Lazy-load secondary pages & on-demand dialogs
 const RoomDetailModal = lazy(() =>
-  import('./components/RoomDetailModal').then((m) => ({ default: m.RoomDetailModal }))
+  import('./components/shared/RoomDetailModal').then((m) => ({
+    default: m.RoomDetailModal,
+  }))
 );
 const BookingModal = lazy(() =>
-  import('./components/BookingModal').then((m) => ({ default: m.BookingModal }))
+  import('./components/shared/BookingModal').then((m) => ({
+    default: m.BookingModal,
+  }))
 );
 const LegalPage = lazy(() =>
-  import('./components/LegalPage').then((m) => ({ default: m.LegalPage }))
+  import('./pages/LegalPage').then((m) => ({ default: m.LegalPage }))
 );
 const ContactPage = lazy(() =>
-  import('./components/ContactPage').then((m) => ({ default: m.ContactPage }))
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
 );
-const UnderDevelopmentPage = lazy(() =>
-  import('./components/UnderDevelopmentPage').then((m) => ({
-    default: m.UnderDevelopmentPage,
+const RoomsSuitesPage = lazy(() =>
+  import('./pages/RoomsSuitesPage').then((m) => ({
+    default: m.RoomsSuitesPage,
+  }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const DiningPage = lazy(() =>
+  import('./pages/DiningPage').then((m) => ({ default: m.DiningPage }))
+);
+const BanquetsPage = lazy(() =>
+  import('./pages/BanquetsPage').then((m) => ({ default: m.BanquetsPage }))
+);
+const TravelGuidePage = lazy(() =>
+  import('./pages/TravelGuidePage').then((m) => ({
+    default: m.TravelGuidePage,
+  }))
+);
+const SpaWellnessPage = lazy(() =>
+  import('./pages/SpaWellnessPage').then((m) => ({
+    default: m.SpaWellnessPage,
   }))
 );
 
@@ -47,16 +72,58 @@ type SubPage =
   | 'travel-guide'
   | null;
 
-const UNDER_DEV_TITLES: Record<
-  'about' | 'rooms' | 'dining' | 'banquets' | 'spa-wellness' | 'travel-guide',
-  string
+const PAGE_META: Record<
+  'home' | Exclude<SubPage, null>,
+  { title: string; description: string }
 > = {
-  about: 'About Us',
-  rooms: 'Rooms & Suites',
-  dining: 'Dining',
-  banquets: 'Banquets',
-  'spa-wellness': 'Spa & Wellness',
-  'travel-guide': 'Travel Guide',
+  home: {
+    title: 'Hotel Anju Shree — Experience Comfort. Discover Hospitality.',
+    description:
+      'Welcome to Hotel Anju Shree, Ujjain — where warm Indian hospitality, thoughtful comfort, refined dining, and memorable guest experiences come together.',
+  },
+  rooms: {
+    title: 'Rooms & Suites — Hotel Anju Shree, Ujjain',
+    description:
+      'Explore luxury Rooms & Suites at Hotel Anju Shree, Ujjain — from Deluxe and Executive Rooms to the Presidential Suite.',
+  },
+  about: {
+    title: 'About Us — Hotel Anju Shree, Ujjain',
+    description:
+      'Discover the hospitality philosophy, spaces and thoughtful experiences that define Hotel Anju Shree.',
+  },
+  dining: {
+    title: 'Dining & Fine Dining — Hotel Anju Shree, Ujjain',
+    description:
+      'Savor multi-cuisine dining at Reshmie Restaurant and evening conversations at The Sapphire Lounge at Hotel Anju Shree.',
+  },
+  banquets: {
+    title: 'Banquets & Events — Hotel Anju Shree, Ujjain',
+    description:
+      'Host grand weddings, receptions and corporate gatherings across Jal-Tarang Lawn, Mridang Hall, Sitar Hall, Sarangi Hall and Veena Hall.',
+  },
+  'travel-guide': {
+    title: 'Ujjain Travel Guide — Hotel Anju Shree',
+    description:
+      'Explore Mahakaleshwar Temple, Mahakal Mahalok, Ram Ghat and the heritage landmarks of Ujjain with Hotel Anju Shree as your stay.',
+  },
+  'spa-wellness': {
+    title: 'Spa & Wellness — Hotel Anju Shree, Ujjain',
+    description:
+      'Return to yourself at Hotel Anju Shree’s serene wellness sanctuary in Ujjain.',
+  },
+  contact: {
+    title: 'Contact Us — Hotel Anju Shree, Ujjain',
+    description:
+      'Get in touch with Hotel Anju Shree for room reservations, banquets, dining and guest enquiries.',
+  },
+  privacy: {
+    title: 'Privacy Policy — Hotel Anju Shree',
+    description: 'Privacy Policy for Hotel Anju Shree.',
+  },
+  terms: {
+    title: 'Terms & Conditions — Hotel Anju Shree',
+    description: 'Terms and Conditions for Hotel Anju Shree.',
+  },
 };
 
 function getPageFromPath(): SubPage {
@@ -77,7 +144,9 @@ function getPageFromPath(): SubPage {
 export function App() {
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [bookingQuery, setBookingQuery] = useState<BookingQuery | null>(null);
-  const [enquirySubject, setEnquirySubject] = useState<string | undefined>(undefined);
+  const [enquirySubject, setEnquirySubject] = useState<string | undefined>(
+    undefined
+  );
   const [selectedRoom, setSelectedRoom] = useState<RoomCategory | null>(null);
   const [activePage, setActivePage] = useState<SubPage>(getPageFromPath);
 
@@ -86,6 +155,16 @@ export function App() {
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  // Update per-route SEO title and meta description
+  useEffect(() => {
+    const meta = PAGE_META[activePage ?? 'home'];
+    document.title = meta.title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) {
+      descEl.setAttribute('content', meta.description);
+    }
+  }, [activePage]);
 
   const navigatePage = (page: SubPage) => {
     setActivePage(page);
@@ -107,7 +186,6 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
-  // Recalculate ScrollTrigger positions once web fonts & images settle
   useEffect(() => {
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener('load', refresh, { once: true });
@@ -194,7 +272,47 @@ export function App() {
         solidHeader={activePage !== null}
       />
 
-      {activePage === 'contact' ? (
+      {activePage === 'about' ? (
+        <Suspense fallback={<div className="min-h-screen bg-[#FFFDF8]" />}>
+          <AboutPage
+            onExploreRooms={() => navigatePage('rooms')}
+            onBookStay={openGeneralBooking}
+          />
+        </Suspense>
+      ) : activePage === 'spa-wellness' ? (
+        <Suspense fallback={<div className="min-h-screen bg-[#FFFDF8]" />}>
+          <SpaWellnessPage />
+        </Suspense>
+      ) : activePage === 'travel-guide' ? (
+        <Suspense fallback={<div className="min-h-screen bg-[#FFFDF8]" />}>
+          <TravelGuidePage
+            onBookStay={openGeneralBooking}
+            onExploreRooms={() => navigatePage('rooms')}
+            onExploreDining={() => navigatePage('dining')}
+            onContact={() => navigatePage('contact')}
+          />
+        </Suspense>
+      ) : activePage === 'banquets' ? (
+        <Suspense fallback={<div className="min-h-screen bg-[#FFFDF8]" />}>
+          <BanquetsPage onContact={() => navigatePage('contact')} />
+        </Suspense>
+      ) : activePage === 'dining' ? (
+        <Suspense fallback={<div className="min-h-screen bg-[#FFFDF8]" />}>
+          <DiningPage
+            onEnquireDining={(subject) => handleEnquireSubject(subject)}
+            onExploreRooms={() => navigatePage('rooms')}
+            onContact={() => navigatePage('contact')}
+          />
+        </Suspense>
+      ) : activePage === 'rooms' ? (
+        <Suspense fallback={<div className="min-h-screen bg-[#FFFDF8]" />}>
+          <RoomsSuitesPage
+            onBookRoom={(title) => handleEnquireSubject(title)}
+            onCheckAvailability={handleCheckAvailability}
+            onBookGeneral={openGeneralBooking}
+          />
+        </Suspense>
+      ) : activePage === 'contact' ? (
         <Suspense fallback={<div className="min-h-screen bg-[#FFFDF8]" />}>
           <ContactPage onBackHome={() => navigatePage(null)} />
         </Suspense>
@@ -204,18 +322,6 @@ export function App() {
             docType={activePage}
             onBackHome={() => navigatePage(null)}
             onSwitchDoc={(doc) => navigatePage(doc)}
-          />
-        </Suspense>
-      ) : activePage && activePage in UNDER_DEV_TITLES ? (
-        <Suspense fallback={<div className="min-h-screen bg-[#FFFDF8]" />}>
-          <UnderDevelopmentPage
-            pageTitle={
-              UNDER_DEV_TITLES[
-                activePage as keyof typeof UNDER_DEV_TITLES
-              ]
-            }
-            onBackHome={() => navigatePage(null)}
-            onContact={() => navigatePage('contact')}
           />
         </Suspense>
       ) : (

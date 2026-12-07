@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { FACILITY_CATEGORIES } from '../data/hotelData';
-import { gsap, MOTION_EASE, MOTION_MEDIA } from '../motion/gsapSetup';
+import { FACILITY_CATEGORIES } from '../../data/hotelData';
+import { gsap, MOTION_EASE, MOTION_MEDIA } from '../../motion/gsapSetup';
 
 interface FacilitiesSectionProps {
   onEnquireFacility: (facilityTitle: string) => void;

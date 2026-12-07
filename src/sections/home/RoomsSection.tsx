@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { ROOM_CATEGORIES, type RoomCategory } from '../data/hotelData';
-import { gsap, MOTION_EASE, MOTION_MEDIA } from '../motion/gsapSetup';
+import { ROOM_CATEGORIES, type RoomCategory } from '../../data/hotelData';
+import { gsap, MOTION_EASE, MOTION_MEDIA } from '../../motion/gsapSetup';
 
 interface RoomsSectionProps {
   onSelectRoomDetails: (room: RoomCategory) => void;

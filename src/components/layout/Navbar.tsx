@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X, CalendarCheck } from 'lucide-react';
-import { SITE_CONFIG } from '../config/siteConfig';
-import { gsap, MOTION_EASE, MOTION_MEDIA } from '../motion/gsapSetup';
+import { SITE_CONFIG } from '../../config/siteConfig';
+import { gsap, MOTION_EASE, MOTION_MEDIA } from '../../motion/gsapSetup';
 
 interface NavbarProps {
   onBookNow: () => void;

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { HERO_MOBILE_VIDEOS, HERO_VIDEOS } from '../config/images';
-import { gsap, MOTION_EASE, MOTION_MEDIA } from '../motion/gsapSetup';
+import { HERO_MOBILE_VIDEOS, HERO_VIDEOS } from '../../config/images';
+import { gsap, MOTION_EASE, MOTION_MEDIA } from '../../motion/gsapSetup';
 
 export function HeroSection() {
   const [isDesktop, setIsDesktop] = useState(() =>

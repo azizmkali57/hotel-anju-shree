@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { MapPin, Phone, Mail, Navigation, MessageSquare } from 'lucide-react';
-import { SITE_CONFIG } from '../config/siteConfig';
-import { HOTEL_IMAGES } from '../config/images';
-import { gsap, MOTION_EASE, MOTION_MEDIA } from '../motion/gsapSetup';
+import { SITE_CONFIG } from '../../config/siteConfig';
+import { HOTEL_IMAGES } from '../../config/images';
+import { gsap, MOTION_EASE, MOTION_MEDIA } from '../../motion/gsapSetup';
 
 interface LocationSectionProps {
   onOpenContactEnquiry: () => void;

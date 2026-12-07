@@ -7,8 +7,8 @@ import {
   Info,
   AlertCircle,
 } from 'lucide-react';
-import { SITE_CONFIG } from '../config/siteConfig';
-import { ROOM_CATEGORIES } from '../data/hotelData';
+import { SITE_CONFIG } from '../../config/siteConfig';
+import { ROOM_CATEGORIES } from '../../data/hotelData';
 import type { BookingQuery } from './BookingBar';
 
 interface BookingModalProps {

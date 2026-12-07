@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { SITE_CONFIG } from '../config/siteConfig';
-import { ROOM_CATEGORIES, type RoomCategory } from '../data/hotelData';
-import { gsap, MOTION_EASE, MOTION_MEDIA } from '../motion/gsapSetup';
+import { SITE_CONFIG } from '../../config/siteConfig';
+import { ROOM_CATEGORIES, type RoomCategory } from '../../data/hotelData';
+import { gsap, MOTION_EASE, MOTION_MEDIA } from '../../motion/gsapSetup';
 
 interface FooterProps {
   onSelectRoom: (room: RoomCategory) => void;
