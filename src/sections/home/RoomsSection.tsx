@@ -386,17 +386,15 @@ export function RoomsSection({
           </article>
         )}
 
-        {/* 03 & 04 — Staggered Editorial Duo */}
+        {/* 03, 04 & 05 — Balanced Editorial Trio */}
         {compactRooms.length > 0 && (
-          <div className="mt-12 lg:mt-16 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="mt-12 lg:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 items-start">
             {compactRooms.map((room, i) => {
               const blockIdx = i + 2;
               return (
                 <article
                   key={room.id}
-                  className={`room-block-${blockIdx} room-card-mobile md:col-span-6 ${
-                    i === 1 ? 'md:mt-10 lg:mt-12' : ''
-                  }`}
+                  className={`room-block-${blockIdx} room-card-mobile`}
                 >
                   <div className={`room-mask-${blockIdx} overflow-hidden bg-[#F8F4EC]`}>
                     <img
@@ -404,9 +402,7 @@ export function RoomsSection({
                       alt={room.image.alt}
                       loading="lazy"
                       decoding="async"
-                      className={`room-img-${blockIdx} ${
-                        i === 0 ? 'aspect-[16/10]' : 'aspect-[4/3]'
-                      } w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]`}
+                      className={`room-img-${blockIdx} aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]`}
                     />
                   </div>
 

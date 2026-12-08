@@ -82,9 +82,9 @@ export const ROOMS_COLLECTION: RoomSuiteItem[] = [
     layout: 'left-image',
   },
   {
-    id: 'executive-room',
+    id: 'executive-suite',
     categoryLabel: 'ROOM CATEGORY 02',
-    title: 'Executive Room',
+    title: 'Executive Suite',
     price: 'From ₹6,999 / night',
     description:
       'Designed for the discerning traveler who values space and productivity. The Executive Room features refined interiors with an extra-large floor plan, a dedicated ergonomic work desk, and sweeping city views. Exclusive Club Lounge access is included for early-morning briefings or after-dinner unwinding.',
@@ -128,7 +128,7 @@ export const ROOMS_COLLECTION: RoomSuiteItem[] = [
   {
     id: 'family-room',
     categoryLabel: 'ROOM CATEGORY 04',
-    title: 'Family Room',
+    title: 'Family Room (King / Twin)',
     price: 'From ₹11,999 / night',
     description:
       "Perfect for family pilgrimages and group getaways, our Family Rooms offer generous dual king-size beds, spacious ensuite bathrooms, and a thoughtful layout that ensures every family member's comfort. Interconnecting options are available on request, making extended-family retreats effortless.",
@@ -144,7 +144,7 @@ export const ROOMS_COLLECTION: RoomSuiteItem[] = [
     ],
     primaryAction: 'Book This Room',
     secondaryAction: 'Call to Enquire',
-    images: [HOTEL_IMAGES.gallery.roomDetail, HOTEL_IMAGES.facilities.service],
+    images: [HOTEL_IMAGES.rooms.family, HOTEL_IMAGES.facilities.service],
     layout: 'spacious',
   },
   {
@@ -166,7 +166,7 @@ export const ROOMS_COLLECTION: RoomSuiteItem[] = [
     ],
     primaryAction: 'Reserve the Suite',
     secondaryAction: 'Call Concierge',
-    images: [HOTEL_IMAGES.rooms.royal, HOTEL_IMAGES.signature],
+    images: [HOTEL_IMAGES.rooms.royal, HOTEL_IMAGES.rooms.presidentialDetail],
     layout: 'presidential',
   },
 ];
