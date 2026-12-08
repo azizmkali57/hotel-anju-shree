@@ -4,6 +4,7 @@ import { Navbar } from './components/layout/Navbar';
 import { IntroCurtain } from './components/layout/IntroCurtain';
 import { Footer } from './components/layout/Footer';
 import { BookingBar, type BookingQuery } from './components/shared/BookingBar';
+import { FloatingContact } from './components/shared/FloatingContact';
 
 import { HeroSection } from './sections/home/HeroSection';
 import { IntroSection } from './sections/home/IntroSection';
@@ -63,6 +64,7 @@ const SpaWellnessPage = lazy(() =>
 type SubPage =
   | 'privacy'
   | 'terms'
+  | 'cancellation'
   | 'contact'
   | 'about'
   | 'rooms'
@@ -124,6 +126,10 @@ const PAGE_META: Record<
     title: 'Terms & Conditions — Hotel Anju Shree',
     description: 'Terms and Conditions for Hotel Anju Shree.',
   },
+  cancellation: {
+    title: 'Cancellation Policy — Hotel Anju Shree',
+    description: 'Cancellation and reservation modification policy for Hotel Anju Shree.',
+  },
 };
 
 function getPageFromPath(): SubPage {
@@ -131,6 +137,7 @@ function getPageFromPath(): SubPage {
   const p = window.location.pathname;
   if (p === '/privacy-policy') return 'privacy';
   if (p === '/terms-and-conditions') return 'terms';
+  if (p === '/cancellation-policy') return 'cancellation';
   if (p === '/contact') return 'contact';
   if (p === '/about') return 'about';
   if (p === '/rooms') return 'rooms';
@@ -171,6 +178,7 @@ export function App() {
     const pathMap: Record<Exclude<SubPage, null>, string> = {
       privacy: '/privacy-policy',
       terms: '/terms-and-conditions',
+      cancellation: '/cancellation-policy',
       contact: '/contact',
       about: '/about',
       rooms: '/rooms',
@@ -316,7 +324,7 @@ export function App() {
         <Suspense fallback={<div className="min-h-screen bg-[#FFFDF8]" />}>
           <ContactPage onBackHome={() => navigatePage(null)} />
         </Suspense>
-      ) : activePage === 'privacy' || activePage === 'terms' ? (
+      ) : activePage === 'privacy' || activePage === 'terms' || activePage === 'cancellation' ? (
         <Suspense fallback={<div className="min-h-screen bg-[#FFFDF8]" />}>
           <LegalPage
             docType={activePage}
@@ -372,6 +380,8 @@ export function App() {
           />
         )}
       </Suspense>
+
+      <FloatingContact />
     </div>
   );
 }

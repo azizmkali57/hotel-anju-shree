@@ -99,8 +99,8 @@ export function BookingModal({
 
   const whatsappHref = SITE_CONFIG.contact.whatsappNumber
     ? `https://wa.me/${SITE_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(
-        buildSummaryText()
-      )}`
+      buildSummaryText()
+    )}`
     : null;
 
   return (
@@ -343,7 +343,7 @@ export function BookingModal({
                 className="flex-1 inline-flex items-center justify-center gap-2 bg-[#8B1027] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#6E0B1E] cursor-pointer"
               >
                 <CalendarCheck className="h-4 w-4 text-[#D9A51B]" aria-hidden="true" />
-                <span>Request Availability &amp; Tariff</span>
+                <span>SUBMIT ENQUIRY VIA &amp;WHATSAPP </span>
               </button>
               <button
                 type="button"

@@ -6,7 +6,7 @@ import { gsap, MOTION_EASE, MOTION_MEDIA } from '../../motion/gsapSetup';
 
 interface FooterProps {
   onSelectRoom?: (room: RoomCategory) => void;
-  onOpenLegal: (doc: 'privacy' | 'terms') => void;
+  onOpenLegal: (doc: 'privacy' | 'terms' | 'cancellation') => void;
   onOpenEnquiry: () => void;
   onNavigate?: (href: string) => void;
 }
@@ -274,6 +274,13 @@ export function Footer({
               className="hover:text-[#8B1027] transition-colors cursor-pointer"
             >
               Terms &amp; Conditions
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenLegal('cancellation')}
+              className="hover:text-[#8B1027] transition-colors cursor-pointer"
+            >
+              Cancellation Policy
             </button>
           </div>
         </div>

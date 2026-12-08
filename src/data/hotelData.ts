@@ -44,10 +44,10 @@ export interface TestimonialSlot {
 
 export const ROOM_CATEGORIES: RoomCategory[] = [
   {
-    id: 'royal-heritage-suite',
+    id: 'presidential-suite',
     index: '01',
     category: 'Signature Suite',
-    name: 'Royal Heritage Suite',
+    name: 'Presidential Suite',
     tagline: 'Generous proportions bathed in natural morning light and warm timber craftsmanship.',
     description:
       'Designed as an unhurried sanctuary for families and discerning travellers, pairing serene living quarters with refined Indian warmth and quiet privacy.',
