@@ -342,8 +342,8 @@ export function RoomsSection({
                 ))}
               </div>
 
-              <p className="room-text-1 mt-4 text-[11px] uppercase tracking-[0.18em] text-[#777777]">
-                {splitRoom.occupancyNote}
+              <p className="room-text-1 mt-4 text-[11px] uppercase tracking-[0.18em] text-[#8B1027] font-semibold">
+                {splitRoom.tariffNote}
               </p>
 
               <div className="room-text-1 mt-7 flex flex-wrap items-center gap-4">
@@ -440,6 +440,12 @@ export function RoomsSection({
                         </span>
                       ))}
                     </div>
+
+                    <p
+                      className={`room-text-${blockIdx} mt-4 text-[11px] uppercase tracking-[0.18em] text-[#8B1027] font-semibold`}
+                    >
+                      {room.tariffNote}
+                    </p>
 
                     <div
                       className={`room-text-${blockIdx} mt-7 flex flex-wrap items-center gap-4`}
