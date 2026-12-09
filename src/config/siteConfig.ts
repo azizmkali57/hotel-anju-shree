@@ -21,9 +21,9 @@ export const SITE_CONFIG = {
   contact: {
     addressLine1: 'B-1, Indore Road, Goyal Nagar',
     addressLine2: 'Ujjain, Madhya Pradesh 456010',
-    phoneDisplay: '+91-9129501311',
-    phoneHref: 'tel:+919129501311' as string | null,
-    whatsappNumber: '919129501311' as string | null,
+    phoneDisplay: '+91-7900956316',
+    phoneHref: 'tel:+917900956316' as string | null,
+    whatsappNumber: '917900956316' as string | null,
     emailDisplay: 'book@anjuushreehotel.com',
     emailConfigured: true,
     googleMapsQueryUrl:
